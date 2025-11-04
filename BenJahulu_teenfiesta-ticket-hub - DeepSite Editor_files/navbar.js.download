@@ -1,0 +1,78 @@
+class CustomNavbar extends HTMLElement {
+    connectedCallback() {
+        this.attachShadow({ mode: 'open' });
+        this.shadowRoot.innerHTML = `
+            <style>
+                nav {
+                    background: linear-gradient(90deg, #8B5CF6 0%, #EC4899 100%);
+                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+                    position: relative;
+                }
+.nav-link:hover {
+                    transform: translateY(-2px);
+                }
+                
+                @media (max-width: 768px) {
+                    .mobile-hidden {
+                        display: none;
+                    }
+                }
+            </style>
+            <nav class="text-white px-6 py-4">
+                <div class="container mx-auto flex justify-between items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <i data-feather="music" class="w-6 h-6"></i>
+                        <span class="text-xl font-bold">TeenFiesta</span>
+                    </a>
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a href="index.html" class="nav-link transition duration-300">Home</a>
+                        <a href="#" class="nav-link transition duration-300">About</a>
+                        <a href="#" class="nav-link transition duration-300">FAQ</a>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <button id="adminLoginBtn" class="hidden md:block bg-white text-purple-600 px-4 py-2 rounded-md font-medium hover:bg-gray-100 transition duration-300 ml-6">
+                            Admin Login
+                        </button>
+                        <button id="mobileMenuBtn" class="md:hidden">
+=======
+<i data-feather="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile menu -->
+                <div id="mobileMenu" class="md:hidden hidden mt-4 space-y-3">
+                    <a href="index.html" class="block nav-link transition duration-300">Home</a>
+                    <a href="#" class="block nav-link transition duration-300">About</a>
+                    <a href="#" class="block nav-link transition duration-300">FAQ</a>
+=======
+</div>
+            </nav>
+        `;
+        
+        // Add event listeners after rendering
+        setTimeout(() => {
+            const mobileMenuBtn = this.shadowRoot.getElementById('mobileMenuBtn');
+            const mobileMenu = this.shadowRoot.getElementById('mobileMenu');
+            const adminLoginBtn = this.shadowRoot.getElementById('adminLoginBtn');
+mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenuBtn.innerHTML = `<i data-feather="x" class="w-6 h-6"></i>`;
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.innerHTML = `<i data-feather="menu" class="w-6 h-6"></i>`;
+                }
+                feather.replace();
+            });
+            
+            adminLoginBtn.addEventListener('click', () => {
+                document.getElementById('adminModal').classList.remove('hidden');
+            });
+feather.replace();
+        }, 0);
+    }
+}
+
+customElements.define('custom-navbar', CustomNavbar);

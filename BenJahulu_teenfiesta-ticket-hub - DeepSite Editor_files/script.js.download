@@ -1,0 +1,70 @@
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize local storage if not exists
+    if (!localStorage.getItem('tickets')) {
+        localStorage.setItem('tickets', JSON.stringify([]));
+    }
+    // Handle registration form submission
+    const registrationForm = document.getElementById('registrationForm');
+    registrationForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            id: Date.now(),
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            dob: document.getElementById('dob').value,
+            gender: document.getElementById('gender').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            emergencyContact: document.getElementById('emergencyContact').value,
+            dietary: document.getElementById('dietary').value,
+            allergies: document.getElementById('allergies').value,
+            registrationDate: new Date().toISOString()
+        };
+        
+        // Save to local storage
+        const registrations = JSON.parse(localStorage.getItem('tickets'));
+        registrations.push(formData);
+        localStorage.setItem('tickets', JSON.stringify(registrations));
+        
+        // Show success message
+        alert(`Thank you ${formData.firstName}! Your registration has been successfully submitted. We've sent a confirmation to ${formData.email}.`);
+        
+        // Reset form
+        registrationForm.reset();
+    });
+// Admin login functionality
+    const adminModal = document.getElementById('adminModal');
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const closeAdminModal = document.getElementById('closeAdminModal');
+    
+    // Show admin modal (this would be triggered by an admin button in a real scenario)
+    function showAdminModal() {
+        adminModal.classList.remove('hidden');
+    }
+    
+    // Close admin modal
+    closeAdminModal.addEventListener('click', function() {
+        adminModal.classList.add('hidden');
+    });
+    
+    // Handle admin login
+    adminLoginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('adminUsername').value;
+        const password = document.getElementById('adminPassword').value;
+        
+        if (username === 'Admin' && password === 'passadmin@123') {
+            // Redirect to admin page (in a real app, this would be more secure)
+            window.location.href = 'admin.html';
+        } else {
+            alert('Invalid credentials!');
+        }
+    });
+});
+
+// This would be used to generate shareable links
+function generateShareLink() {
+    return window.location.href;
+}

@@ -1,0 +1,55 @@
+class CustomFooter extends HTMLElement {
+    connectedCallback() {
+        this.attachShadow({ mode: 'open' });
+        this.shadowRoot.innerHTML = `
+            <style>
+                footer {
+                    background: linear-gradient(90deg, #8B5CF6 0%, #EC4899 100%);
+                }
+                
+                .social-icon {
+                    transition: all 0.3s ease;
+                }
+                
+                .social-icon:hover {
+                    transform: translateY(-3px) scale(1.1);
+                }
+            </style>
+            <footer class="text-white py-8">
+                <div class="container mx-auto px-4">
+                    <div class="flex flex-col md:flex-row justify-between items-center">
+                        <div class="mb-6 md:mb-0">
+                            <h3 class="text-2xl font-bold mb-2">TeenFiesta Party</h3>
+                            <p class="text-sm opacity-80">The ultimate teenage house party experience</p>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <a href="#" class="social-icon">
+                                <i data-feather="instagram" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i data-feather="twitter" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i data-feather="facebook" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i data-feather="mail" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-white border-opacity-20 mt-6 pt-6 text-center text-sm opacity-80">
+                        <p>© ${new Date().getFullYear()} TeenFiesta Party. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        `;
+        
+        setTimeout(() => {
+            feather.replace();
+        }, 0);
+    }
+}
+
+customElements.define('custom-footer', CustomFooter);

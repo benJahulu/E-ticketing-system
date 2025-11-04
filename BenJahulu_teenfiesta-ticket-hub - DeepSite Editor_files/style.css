@@ -1,0 +1,85 @@
+
+/* Custom styles that can't be achieved with Tailwind */
+#registrationForm {
+    animation: fadeIn 0.5s ease-in-out;
+    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.95) 100%);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+#registrationForm::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        #ff9a9e 0%,
+        #fad0c4 10%,
+        #fbc2eb 20%,
+        #a6c1ee 30%,
+        #84fab0 40%,
+        #8fd3f4 50%,
+        #ff9a9e 60%,
+        #fad0c4 70%,
+        #fbc2eb 80%,
+        #a6c1ee 90%,
+        #84fab0 100%
+    );
+    opacity: 0.15;
+    z-index: -1;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+/* Form styling */
+#registrationForm input, 
+#registrationForm select, 
+#registrationForm textarea {
+    transition: all 0.3s ease;
+}
+
+#registrationForm input:focus, 
+#registrationForm select:focus, 
+#registrationForm textarea:focus {
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    #registrationForm .grid {
+        grid-template-columns: 1fr;
+    }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#adminModal {
+    z-index: 1000;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #9f7aea;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #805ad5;
+}
